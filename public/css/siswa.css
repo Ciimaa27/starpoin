@@ -1,0 +1,1170 @@
+/* =========================================
+   STARPOIN - PORTAL SISWA
+   Warna utama: Navy, Hijau, Kuning
+========================================= */
+
+:root {
+    --siswa-primary: #30318B;
+    --siswa-primary-dark: #25266F;
+    --siswa-primary-light: #EEEEFF;
+    --siswa-green: #85C226;
+    --siswa-green-light: #F0F9E5;
+    --siswa-yellow: #FEF600;
+    --siswa-orange: #F59E0B;
+    --siswa-red: #E85D75;
+    --siswa-red-light: #FFF0F2;
+    --siswa-text: #252641;
+    --siswa-muted: #85869A;
+    --siswa-border: #E8EAF2;
+    --siswa-background: #F7F8FC;
+    --siswa-white: #FFFFFF;
+}
+
+
+/* =========================================
+   DASAR HALAMAN
+========================================= */
+
+.student-portal {
+    width: 100%;
+    min-height: 100vh;
+    background: var(--siswa-background);
+    color: var(--siswa-text);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+.student-portal * {
+    box-sizing: border-box;
+}
+
+.student-portal button,
+.student-portal a,
+.student-portal select {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+
+/* =========================================
+   NAVBAR SISWA
+========================================= */
+
+.student-navbar {
+    width: 100%;
+    min-height: 76px;
+    padding: 0 6%;
+    background: var(--siswa-primary);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    box-shadow: 0 4px 15px rgba(48, 49, 139, 0.12);
+}
+
+.student-navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.student-brand-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.16);
+    color: var(--siswa-yellow);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 21px;
+}
+
+.student-navbar-brand h2 {
+    color: var(--siswa-white);
+    font-size: 19px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.student-navbar-brand span {
+    display: block;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.student-navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.student-navbar-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.student-navbar-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.17);
+    color: var(--siswa-white);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 16px;
+}
+
+.student-navbar-name {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.student-navbar-name strong {
+    color: var(--siswa-white);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.student-navbar-name span {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 10px;
+}
+
+.student-logout-btn {
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--siswa-white);
+
+    padding: 10px 17px;
+    border-radius: 9px;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.student-logout-btn:hover {
+    background: var(--siswa-white);
+    color: var(--siswa-primary);
+}
+
+
+/* =========================================
+   KONTEN DASHBOARD
+========================================= */
+
+.student-dashboard-content {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 30px 6% 22px;
+}
+
+
+/* =========================================
+   SAPAAN SISWA
+========================================= */
+
+.student-welcome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.student-welcome-label {
+    display: inline-block;
+    color: var(--siswa-primary);
+    background: var(--siswa-primary-light);
+    padding: 6px 11px;
+    border-radius: 6px;
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+}
+
+.student-welcome h1 {
+    margin: 10px 0 5px;
+    color: var(--siswa-text);
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.student-welcome p {
+    margin: 0;
+    color: var(--siswa-muted);
+    font-size: 12px;
+}
+
+.student-welcome-decoration {
+    width: 55px;
+    height: 55px;
+    border-radius: 16px;
+    background: #FFF8D8;
+    color: var(--siswa-orange);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 25px;
+}
+
+
+/* =========================================
+   KARTU PROFIL SISWA
+========================================= */
+
+.student-profile-card {
+    background: var(--siswa-white);
+    border: 1px solid var(--siswa-border);
+    border-radius: 16px;
+    padding: 22px 25px;
+    margin-bottom: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    box-shadow: 0 4px 16px rgba(35, 35, 90, 0.035);
+}
+
+.student-profile-information {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-width: 0;
+}
+
+.student-profile-avatar {
+    width: 75px;
+    height: 75px;
+    min-width: 75px;
+    border-radius: 17px;
+    background: var(--siswa-primary-light);
+    color: var(--siswa-primary);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 32px;
+}
+
+.student-active-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+
+    background: var(--siswa-green-light);
+    color: #4E8C13;
+
+    padding: 5px 9px;
+    border-radius: 20px;
+
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.student-profile-detail h2 {
+    margin: 8px 0;
+    color: var(--siswa-text);
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.student-identity {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.student-identity span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--siswa-muted);
+    font-size: 11px;
+}
+
+.student-identity i {
+    color: var(--siswa-primary);
+}
+
+
+/* =========================================
+   SISA POIN AKHIR
+========================================= */
+
+.student-final-point {
+    min-width: 310px;
+    padding: 16px 19px;
+    border-radius: 13px;
+    background: #FFF9E9;
+    border: 1px solid #F8EDC9;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.student-final-label {
+    color: #A17B24;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+}
+
+.student-final-number {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    margin: 5px 0;
+}
+
+.student-final-number strong {
+    color: var(--siswa-text);
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.student-final-number span {
+    color: var(--siswa-muted);
+    font-size: 10px;
+}
+
+.student-final-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #4E8C13;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.student-final-star {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    border-radius: 13px;
+    background: var(--siswa-orange);
+    color: var(--siswa-white);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 21px;
+}
+
+
+/* =========================================
+   KARTU RINGKASAN POIN
+========================================= */
+
+.student-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.student-stat-card {
+    position: relative;
+    background: var(--siswa-white);
+    border: 1px solid var(--siswa-border);
+    border-radius: 15px;
+    padding: 20px 22px;
+    min-height: 150px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    box-shadow: 0 4px 16px rgba(35, 35, 90, 0.035);
+}
+
+.student-stat-title {
+    display: block;
+    color: var(--siswa-muted);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.student-stat-number {
+    font-size: 28px;
+    font-weight: 800;
+    margin: 8px 0 5px;
+}
+
+.student-stat-number span {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.student-stat-number.positive {
+    color: #23965B;
+}
+
+.student-stat-number.negative {
+    color: var(--siswa-red);
+}
+
+.student-stat-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--siswa-muted);
+    font-size: 10px;
+}
+
+.student-stat-information p {
+    margin: 9px 0 0;
+    color: var(--siswa-muted);
+    font-size: 10px;
+}
+
+.student-stat-icon {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    border-radius: 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 22px;
+}
+
+.student-stat-card.achievement .student-stat-icon {
+    background: var(--siswa-green-light);
+    color: #23965B;
+}
+
+.student-stat-card.violation .student-stat-icon {
+    background: var(--siswa-red-light);
+    color: var(--siswa-red);
+}
+
+
+/* =========================================
+   RIWAYAT POIN
+========================================= */
+
+.student-history-card {
+    background: var(--siswa-white);
+    border: 1px solid var(--siswa-border);
+    border-radius: 15px;
+    padding: 22px 24px;
+    margin-bottom: 22px;
+
+    box-shadow: 0 4px 16px rgba(35, 35, 90, 0.035);
+}
+
+.student-history-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 17px;
+}
+
+.student-history-header h3 {
+    margin: 0;
+    color: var(--siswa-text);
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.student-history-header p {
+    margin: 5px 0 0;
+    color: var(--siswa-muted);
+    font-size: 10px;
+}
+
+.student-history-filter {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 4px;
+    border-radius: 10px;
+    background: #F5F5FA;
+}
+
+.student-history-filter button {
+    border: none;
+    background: transparent;
+    color: var(--siswa-muted);
+
+    padding: 8px 13px;
+    border-radius: 7px;
+
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.student-history-filter button:hover {
+    color: var(--siswa-primary);
+}
+
+.student-history-filter button.active {
+    background: var(--siswa-primary);
+    color: var(--siswa-white);
+    box-shadow: 0 2px 6px rgba(48, 49, 139, 0.15);
+}
+
+.student-month-wrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+#studentMonthFilter,
+.student-month-select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    letter-spacing: normal;
+
+    color: var(--siswa-text);
+    background-color: var(--siswa-white);
+    border: 1px solid var(--siswa-border);
+    padding: 8px 26px 8px 11px;
+    border-radius: 7px;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#studentMonthFilter option,
+.student-month-select option {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--siswa-text);
+    background-color: var(--siswa-white);
+}
+
+#studentMonthFilter:focus,
+.student-month-select:focus {
+    border-color: var(--siswa-primary);
+    box-shadow: 0 0 0 2px rgba(48, 49, 139, 0.12);
+}
+
+.student-month-chevron {
+    position: absolute;
+    right: 9px;
+    pointer-events: none;
+    font-size: 8px;
+    color: var(--siswa-muted);
+}
+
+
+/* =========================================
+   ITEM RIWAYAT
+========================================= */
+
+.student-history-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.student-history-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 4px;
+    border-top: 1px solid #F0F0F5;
+}
+
+.student-history-item:first-child {
+    border-top: none;
+    padding-top: 4px;
+}
+
+.student-history-icon {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+    border-radius: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 17px;
+}
+
+.student-history-icon.achievement {
+    background: var(--siswa-green-light);
+    color: #23965B;
+}
+
+.student-history-icon.violation {
+    background: var(--siswa-red-light);
+    color: var(--siswa-red);
+}
+
+.student-history-detail {
+    flex: 1;
+    min-width: 0;
+}
+
+.student-history-badge {
+    display: inline-block;
+    padding: 4px 7px;
+    border-radius: 5px;
+
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+}
+
+.student-history-badge.achievement {
+    color: #23804F;
+    background: var(--siswa-green-light);
+}
+
+.student-history-badge.violation {
+    color: #C7435B;
+    background: var(--siswa-red-light);
+}
+
+.student-history-detail h4,
+.student-history-title {
+    margin: 5px 0;
+    color: var(--siswa-text);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.student-history-title.is-prestasi {
+    color: #1E7E4C;
+}
+
+.student-history-title.is-pelanggaran {
+    color: #C7435B;
+}
+
+.student-history-detail p {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+    color: var(--siswa-muted);
+    font-size: 9px;
+}
+
+.student-history-point {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+    min-width: 90px;
+}
+
+.student-history-point strong {
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.student-history-point span {
+    font-size: 9px;
+    color: var(--siswa-muted);
+}
+
+.student-history-point.positive strong {
+    color: #23965B;
+}
+
+.student-history-point.negative strong {
+    color: var(--siswa-red);
+}
+
+
+/* =========================================
+   PAGINATION RIWAYAT
+========================================= */
+
+#studentHistoryPagination,
+.student-history-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #F0F0F5;
+}
+
+#studentPaginationInfo,
+.student-pagination-info {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--siswa-muted);
+}
+
+#studentPaginationButtons,
+.student-pagination-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+
+/* =========================================
+   RIWAYAT KOSONG
+========================================= */
+
+.student-history-empty {
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    color: var(--siswa-muted);
+    text-align: center;
+}
+
+.student-history-empty i {
+    font-size: 27px;
+    color: #B9B9CA;
+}
+
+.student-history-empty strong {
+    color: var(--siswa-text);
+    font-size: 12px;
+}
+
+.student-history-empty p {
+    margin: 0;
+    font-size: 10px;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.student-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 2px;
+}
+
+.student-footer div {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--siswa-primary);
+    font-size: 10px;
+}
+
+.student-footer div i {
+    color: var(--siswa-orange);
+}
+
+.student-footer p {
+    margin: 0;
+    color: var(--siswa-muted);
+    font-size: 9px;
+    text-align: right;
+}
+
+
+/* =========================================
+   MODAL KELUAR
+========================================= */
+
+.student-logout-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+
+    background: rgba(25, 25, 60, 0.48);
+    backdrop-filter: blur(3px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.2s;
+}
+
+.student-logout-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.student-logout-modal {
+    width: 100%;
+    max-width: 380px;
+    background: var(--siswa-white);
+    border-radius: 17px;
+    padding: 28px;
+    text-align: center;
+
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+
+    transform: translateY(10px);
+    transition: 0.2s;
+}
+
+.student-logout-overlay.show .student-logout-modal {
+    transform: translateY(0);
+}
+
+.student-logout-icon {
+    width: 57px;
+    height: 57px;
+    border-radius: 16px;
+    margin: 0 auto 15px;
+
+    background: var(--siswa-red-light);
+    color: var(--siswa-red);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 22px;
+}
+
+.student-logout-modal h3 {
+    margin: 0 0 8px;
+    color: var(--siswa-text);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.student-logout-modal p {
+    margin: 0;
+    color: var(--siswa-muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.student-logout-actions {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.student-logout-actions form {
+    flex: 1;
+    display: flex;
+    margin: 0;
+}
+
+.student-logout-actions button,
+.student-logout-actions a {
+    flex: 1;
+    width: 100%;
+    height: 40px;
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 9px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.student-cancel-logout {
+    border: 1px solid var(--siswa-border);
+    background: var(--siswa-white);
+    color: var(--siswa-muted);
+}
+
+.student-cancel-logout:hover {
+    background: #F5F5FA;
+}
+
+.student-confirm-logout {
+    border: none;
+    background: var(--siswa-primary);
+    color: var(--siswa-white);
+}
+
+.student-confirm-logout:hover {
+    background: var(--siswa-primary-dark);
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+    .student-navbar {
+        padding: 0 4%;
+    }
+
+    .student-dashboard-content {
+        padding: 25px 4% 20px;
+    }
+
+    .student-profile-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .student-final-point {
+        width: 100%;
+    }
+
+}
+
+
+/* =========================================
+   HP
+========================================= */
+
+@media (max-width: 600px) {
+
+    .student-navbar {
+        min-height: 67px;
+        padding: 0 15px;
+    }
+
+    .student-brand-icon {
+        width: 37px;
+        height: 37px;
+        font-size: 17px;
+    }
+
+    .student-navbar-brand h2 {
+        font-size: 16px;
+    }
+
+    .student-navbar-brand span {
+        font-size: 9px;
+    }
+
+    .student-navbar-right {
+        gap: 10px;
+    }
+
+    .student-navbar-name {
+        display: none;
+    }
+
+    .student-navbar-avatar {
+        width: 34px;
+        height: 34px;
+    }
+
+    .student-logout-btn {
+        padding: 9px 10px;
+        font-size: 10px;
+    }
+
+    .student-dashboard-content {
+        padding: 22px 15px 15px;
+    }
+
+    .student-welcome h1 {
+        font-size: 19px;
+    }
+
+    .student-welcome p {
+        max-width: 270px;
+        font-size: 10px;
+        line-height: 1.6;
+    }
+
+    .student-welcome-decoration {
+        width: 43px;
+        height: 43px;
+        font-size: 19px;
+    }
+
+    .student-profile-card {
+        padding: 17px;
+        gap: 17px;
+    }
+
+    .student-profile-information {
+        gap: 12px;
+    }
+
+    .student-profile-avatar {
+        width: 58px;
+        height: 58px;
+        min-width: 58px;
+        font-size: 24px;
+    }
+
+    .student-profile-detail h2 {
+        font-size: 15px;
+    }
+
+    .student-identity {
+        gap: 7px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .student-identity span {
+        font-size: 9px;
+    }
+
+    .student-final-point {
+        min-width: 0;
+        padding: 13px;
+    }
+
+    .student-final-number strong {
+        font-size: 27px;
+    }
+
+    .student-final-star {
+        width: 39px;
+        height: 39px;
+        min-width: 39px;
+        font-size: 17px;
+    }
+
+    .student-stat-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .student-stat-card {
+        min-height: 130px;
+        padding: 17px;
+    }
+
+    .student-history-card {
+        padding: 17px 14px;
+    }
+
+    .student-history-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+    }
+
+    .student-history-header h3 {
+        font-size: 14px;
+    }
+
+    .student-history-filter {
+        width: 100%;
+    }
+
+    .student-history-filter button {
+        flex: 1;
+        padding: 8px 5px;
+        font-size: 9px !important;
+    }
+
+    .student-month-wrapper {
+        width: 100%;
+    }
+
+    #studentMonthFilter,
+    .student-month-select {
+        width: 100%;
+        padding: 8px 26px 8px 10px;
+        font-size: 9px !important;
+    }
+
+    .student-history-item {
+        gap: 9px;
+    }
+
+    .student-history-icon {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+        font-size: 14px;
+    }
+
+    .student-history-detail h4,
+    .student-history-title {
+        font-size: 10px;
+    }
+
+    .student-history-point {
+        min-width: 65px;
+    }
+
+    .student-history-point strong {
+        font-size: 15px;
+    }
+
+    .student-history-point span {
+        font-size: 8px;
+    }
+
+    #studentHistoryPagination,
+    .student-history-pagination {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .student-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .student-footer p {
+        text-align: left;
+        line-height: 1.6;
+    }
+
+}

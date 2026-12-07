@@ -1,0 +1,872 @@
+:root {
+    --navy: #30318B;
+    --navy-dark: #22236B;
+    --green: #85C226;
+    --yellow: #FEF600;
+    --background: #F7F8FC;
+    --text: #20213D;
+    --muted: #9294A8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    background: var(--background);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* LOGIN CONTAINER */
+.login-container {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    width: 100%;
+    max-width: 1120px;
+    min-height: 650px;
+    overflow: hidden;
+    background: #FFFFFF;
+    border-radius: 28px;
+    box-shadow: 0 25px 80px rgba(35, 36, 100, 0.09);
+    animation: appear .7s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* BRANDING PANEL */
+.brand-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 48px;
+    overflow: hidden;
+    color: #FFFFFF;
+    background:
+        radial-gradient(circle at 90% 10%, rgba(133, 194, 38, .22), transparent 32%),
+        radial-gradient(circle at 5% 90%, rgba(133, 194, 38, .15), transparent 35%),
+        linear-gradient(145deg, #38399B 0%, #30318B 55%, #24256F 100%);
+}
+
+.brand-panel::before,
+.brand-panel::after {
+    position: absolute;
+    content: "";
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.brand-panel::before {
+    top: -150px;
+    right: -120px;
+    width: 340px;
+    height: 340px;
+}
+
+.brand-panel::after {
+    bottom: -260px;
+    left: -180px;
+    width: 430px;
+    height: 430px;
+}
+
+.brand-top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    color: var(--navy);
+    background: var(--green);
+    font-size: 23px;
+    box-shadow: 0 5px 20px rgba(133, 194, 38, .2);
+}
+
+.brand-name {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -.8px;
+}
+
+.brand-name span {
+    color: var(--green);
+}
+
+.brand-content {
+    position: relative;
+    z-index: 2;
+    margin-top: 25px;
+}
+
+.school-logo-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 108px;
+    height: 108px;
+    padding: 9px;
+    margin-bottom: 32px;
+    border-radius: 24px;
+    background: #FFFFFF;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .13);
+    transform: rotate(-3deg);
+    transition: .3s ease;
+}
+
+.school-logo-wrapper:hover {
+    transform: rotate(0) scale(1.05);
+}
+
+.school-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.brand-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 13px;
+    margin-bottom: 18px;
+    border: 1px solid rgba(133, 194, 38, .3);
+    border-radius: 30px;
+    color: #C4EE8C;
+    background: rgba(133, 194, 38, .15);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+}
+
+.brand-label::before {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    content: "";
+}
+
+.brand-title {
+    max-width: 410px;
+    margin-bottom: 18px;
+    font-size: clamp(32px, 4vw, 45px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -2px;
+}
+
+.brand-title span {
+    color: var(--green);
+}
+
+.brand-description {
+    max-width: 350px;
+    color: rgba(255, 255, 255, .7);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.brand-bottom {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding-top: 30px;
+}
+
+.school-info {
+    display: flex;
+    flex-direction: column;
+    color: rgba(255, 255, 255, .65);
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.school-info strong {
+    color: #FFFFFF;
+    font-size: 11px;
+}
+
+.star-decoration {
+    color: var(--yellow);
+    font-size: 30px;
+    animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0) rotate(0);
+    }
+    50% {
+        transform: translateY(-9px) rotate(15deg);
+    }
+}
+
+/* FORM PANEL */
+.form-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 55px 65px;
+}
+
+.form-content {
+    width: 100%;
+    max-width: 370px;
+    margin: auto;
+}
+
+.welcome-label {
+    display: inline-block;
+    margin-bottom: 13px;
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.form-title {
+    margin-bottom: 10px;
+    color: var(--text);
+    font-size: 31px;
+    font-weight: 800;
+    letter-spacing: -1.3px;
+}
+
+.form-description {
+    margin-bottom: 32px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    top: 50%;
+    left: 17px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    font-size: 14px;
+    line-height: 1;
+    color: #A3A5B9;
+    pointer-events: none;
+    transform: translateY(-50%);
+    transition: color .2s ease;
+}
+
+.form-input {
+    width: 100%;
+    height: 52px;
+    padding: 0 44px 0 45px;
+    border: 1.5px solid #E9EAF1;
+    border-radius: 13px;
+    outline: none;
+    color: var(--text);
+    background: #FAFBFD;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    transition: .25s ease;
+}
+
+.form-input::placeholder {
+    color: #B6B8C8;
+    font-weight: 400;
+}
+
+.form-input:focus {
+    border-color: var(--navy);
+    background: #FFFFFF;
+    box-shadow: 0 0 0 4px rgba(48, 49, 139, .07);
+}
+
+.input-wrapper:focus-within .input-icon {
+    color: var(--navy);
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: none;
+    color: #A3A5B9;
+    background: transparent;
+    font-size: 14px;
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: .2s;
+}
+
+.password-toggle:hover {
+    color: var(--navy);
+}
+
+.password-toggle svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* FORM OPTIONS */
+.form-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: -3px;
+    margin-bottom: 24px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #77798D;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.remember input {
+    width: 14px;
+    height: 14px;
+    accent-color: var(--navy);
+    cursor: pointer;
+}
+
+/* LOGIN BUTTON */
+.login-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    height: 52px;
+    margin-top: 6px;
+    border: none;
+    border-radius: 13px;
+    color: #FFFFFF;
+    background: var(--navy);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(48, 49, 139, .19);
+    transition: .3s ease;
+}
+
+.login-button:hover {
+    color: var(--navy-dark);
+    background: var(--green);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(133, 194, 38, .2);
+}
+
+.login-button svg {
+    width: 17px;
+    height: 17px;
+    transition: .25s;
+}
+
+.login-button:hover svg {
+    transform: translateX(4px);
+}
+
+/* INFORMATION */
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 28px 0;
+    color: #B0B1BF;
+    font-size: 10px;
+}
+
+.divider::before,
+.divider::after {
+    flex: 1;
+    height: 1px;
+    background: #ECECF2;
+    content: "";
+}
+
+.help-text {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 14px 16px;
+    border: 1px solid #E9F0DD;
+    border-radius: 12px;
+    background: #F6F8F2;
+}
+
+.help-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 29px;
+    height: 29px;
+    border-radius: 9px;
+    color: #679D1A;
+    background: rgba(133, 194, 38, .16);
+}
+
+.help-icon svg {
+    width: 16px;
+    height: 16px;
+}
+
+.help-text p {
+    color: #818477;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.help-text strong {
+    display: block;
+    color: #4D5F35;
+    font-weight: 700;
+}
+
+.form-footer {
+    margin-top: 28px;
+    color: #B0B1BF;
+    font-size: 10px;
+    text-align: center;
+}
+
+/* DEMO MESSAGE */
+.demo-message {
+    display: none;
+    margin-top: 15px;
+    padding: 12px;
+    border: 1px solid #F4E9A5;
+    border-radius: 10px;
+    color: #756B25;
+    background: #FFFBE5;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.demo-message.show {
+    display: block;
+    animation: appear .3s ease;
+}
+
+/* TABLET */
+@media (max-width: 850px) {
+    body {
+        padding: 20px;
+    }
+
+    .login-container {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+    }
+
+    .brand-panel {
+        min-height: 300px;
+        padding: 30px;
+    }
+
+    .brand-content {
+        margin-top: 35px;
+    }
+
+    .school-logo-wrapper {
+        width: 72px;
+        height: 72px;
+        margin-bottom: 20px;
+        border-radius: 17px;
+    }
+
+    .brand-title {
+        max-width: 350px;
+        font-size: 30px;
+    }
+
+    .brand-description {
+        font-size: 11px;
+    }
+
+    .brand-bottom {
+        padding-top: 25px;
+    }
+
+    .form-panel {
+        padding: 45px 40px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+    body {
+        padding: 0;
+        background: #FFFFFF;
+    }
+
+    .login-container {
+        min-height: 100vh;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .brand-panel {
+        min-height: 265px;
+        padding: 25px;
+    }
+
+    .brand-content {
+        margin-top: 25px;
+    }
+
+    .brand-title {
+        font-size: 27px;
+    }
+
+    .brand-bottom {
+        padding-top: 20px;
+    }
+
+    .form-panel {
+        padding: 40px 25px;
+    }
+
+    .form-title {
+        font-size: 27px;
+    }
+
+    .form-description {
+        margin-bottom: 28px;
+    }
+
+    .form-footer {
+        margin-top: 24px;
+    }
+}
+
+/* LAPTOP & DESKTOP: FIT TO SCREEN */
+@media (min-width: 851px) {
+    body {
+        min-height: 100vh;
+        height: 100vh;
+        padding: 20px;
+        overflow: hidden;
+    }
+
+    .login-container {
+        width: 100%;
+        max-width: 1050px;
+        height: min(650px, calc(100vh - 40px));
+        min-height: 0;
+    }
+
+    .brand-panel {
+        padding: 35px 40px;
+    }
+
+    .brand-content {
+        margin-top: 15px;
+    }
+
+    .school-logo-wrapper {
+        width: 85px;
+        height: 85px;
+        margin-bottom: 22px;
+    }
+
+    .brand-title {
+        font-size: clamp(30px, 3vw, 39px);
+        margin-bottom: 12px;
+    }
+
+    .brand-description {
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .brand-bottom {
+        padding-top: 15px;
+    }
+
+    .form-panel {
+        padding: 28px 45px;
+    }
+
+    .form-description {
+        margin-bottom: 22px;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .form-label {
+        margin-bottom: 6px;
+    }
+
+    .form-input {
+        height: 48px;
+    }
+
+    .login-button {
+        height: 48px;
+    }
+
+    .form-options {
+        margin-bottom: 20px;
+    }
+
+    .divider {
+        margin: 20px 0;
+    }
+
+    .form-footer {
+        margin-top: 20px;
+    }
+}
+
+/* LAPTOP DENGAN TINGGI LAYAR LEBIH PENDEK */
+@media (min-width: 851px) and (max-height: 700px) {
+    .login-container {
+        height: calc(100vh - 30px);
+    }
+
+    .brand-panel {
+        padding: 25px 35px;
+    }
+
+    .school-logo-wrapper {
+        width: 65px;
+        height: 65px;
+        margin-bottom: 15px;
+    }
+
+    .brand-title {
+        font-size: 29px;
+        margin-bottom: 8px;
+    }
+
+    .brand-description {
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .form-panel {
+        padding: 20px 35px;
+    }
+
+    .welcome-label {
+        margin-bottom: 8px;
+    }
+
+    .form-title {
+        font-size: 26px;
+        margin-bottom: 7px;
+    }
+
+    .form-description {
+        margin-bottom: 16px;
+    }
+
+    .form-group {
+        margin-bottom: 12px;
+    }
+
+    .form-input,
+    .login-button {
+        height: 45px;
+    }
+
+    .form-options {
+        margin-bottom: 16px;
+    }
+
+    .divider {
+        margin: 15px 0;
+    }
+
+    .help-text {
+        padding: 10px 13px;
+    }
+
+    .form-footer {
+        margin-top: 16px;
+    }
+}
+
+.forgot-password {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.forgot-password-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #30318B;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.forgot-password-link:hover {
+    color: #85C226;
+}
+
+/* HALAMAN PILIH PENGGUNA */
+.user-content {
+    width: 100%;
+}
+
+.user-options {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    margin-top: 28px;
+}
+
+.user-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    padding: 15px 17px;
+    background: #FFFFFF;
+    border: 1px solid #E8EAF2;
+    border-radius: 13px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.user-card:hover {
+    border-color: #30318B;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(48, 49, 139, 0.08);
+}
+
+.user-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    font-size: 20px;
+}
+
+.admin-icon {
+    color: #30318B;
+    background: #EEEEFF;
+}
+
+.guru-icon {
+    color: #4F8F1D;
+    background: #EFF8E7;
+}
+
+.siswa-icon {
+    color: #B58B00;
+    background: #FFF9D9;
+}
+
+.user-card-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.user-card-text h3 {
+    margin: 0 0 4px;
+    color: #252641;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.user-card-text p {
+    margin: 0;
+    color: #85869A;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.user-card-arrow {
+    color: #A5A6B5;
+    font-size: 13px;
+    transition: transform 0.2s ease;
+}
+
+.user-card:hover .user-card-arrow {
+    color: #30318B;
+    transform: translateX(3px);
+}
+
+@media (max-width: 850px) {
+    .user-options {
+        margin-top: 22px;
+    }
+
+    .user-card {
+        padding: 13px;
+    }
+}
